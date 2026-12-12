@@ -454,7 +454,7 @@ footer{padding-block:28px 40px; font-family:var(--mono); font-size:11.5px; color
   <section class="proj" id="operation">
     <div class="eyebrow sec-num">06 &mdash; Operation under fast-changing, stale CSI</div>
     <h2 class="sec-h">Calibration fixes the device; a pre-trained RL start policy helps when channels race ahead</h2>
-    <p class="sec-body">After calibration the remaining loss is channel knowledge: the base station only sees a stale, noisy estimate. Each step it probes a handful of candidate configurations on the real channel and deploys the best. With slow fading, probing warm-started candidates recovers the whole CSI loss (<strong>+88%</strong> over blind design). With fast fading (&rho;&nbsp;=&nbsp;0.7) at <strong>10&nbsp;m/s</strong>, an RL start policy pre-trained offline on 30 simulated trajectories beats the best heuristic by <strong>+10%</strong> on every held-out trajectory and the blind design by <strong>2.4&times;</strong>; without pre-training it does not.</p>
+    <p class="sec-body">After calibration the remaining loss is channel knowledge: the base station only sees a stale, noisy estimate. Each step it probes a handful of candidate configurations on the real channel and deploys the best. With slow fading, probing warm-started candidates recovers the whole CSI loss (<strong>+88%</strong> over blind design). With fast fading (&rho;&nbsp;=&nbsp;0.7) at <strong>10&nbsp;m/s</strong>, an RL start policy pre-trained in simulation on 30 trajectories beats the best heuristic by <strong>+10%</strong> on every held-out trajectory and the blind design by <strong>2.4&times;</strong>; without pre-training it does not.</p>
     <div class="figure-box arch-img-card">
       <img class="arch-img" src="assets/Fig21_csi_probing_operation.png" alt="Left: slow fading, probing with warm starts reaches 0.55 versus 0.29 for blind design. Right: fast fading at 3 and 10 m/s, the pre-trained RL policy is highest among practical methods.">
     </div>
@@ -463,7 +463,7 @@ footer{padding-block:28px 40px; font-family:var(--mono); font-size:11.5px; color
       <div class="stat-chip"><div class="num">+10%</div><div class="lbl">pre-trained RL vs best heuristic at 10&nbsp;m/s (4 / 4 trajectories)</div></div>
       <div class="stat-chip"><div class="num">2.4&times;</div><div class="lbl">pre-trained RL vs blind design at 10&nbsp;m/s</div></div>
     </div>
-    <p class="cap">An offline meta-RL study (multi-task pre-training, Reptile, CAVIA-style context and a new feedback-conditioned in-context policy) is in progress under paired noise on 8 held-out trajectories.</p>
+    <p class="cap">Meta-RL comparison on 8 held-out trajectories with paired noise: multi-task pre-training +5.4%, Reptile +6.7%, CAVIA +5.9%, and the new feedback-conditioned in-context policy +6.0% (8/8 trajectories) and +7.1% with a context vector, each over the warm-start heuristic with 95% confidence intervals above zero.</p>
   </section>
 
   <!-- ===== 07 LESSONS ===== -->

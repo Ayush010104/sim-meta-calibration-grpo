@@ -1,0 +1,19 @@
+== rho0.7_v10.0: 8 held-out trajectories x 100 steps, 8 probes/step, paired noise ==
+arm     mean  first 20  last 50
+D      0.191     0.181    0.195
+MT     0.201     0.198    0.202
+REP    0.203     0.199    0.204
+CTX    0.202     0.195    0.203
+FC     0.202     0.199    0.205
+FCX    0.204     0.202    0.205
+MT - D: +0.0102 [95% CI +0.0031, +0.0173] (+5.4%), wins 8/8 trajectories
+REP - D: +0.0127 [95% CI +0.0048, +0.0207] (+6.7%), wins 7/8 trajectories
+CTX - D: +0.0113 [95% CI +0.0024, +0.0201] (+5.9%), wins 7/8 trajectories
+FC - D: +0.0115 [95% CI +0.0036, +0.0193] (+6.0%), wins 8/8 trajectories
+FCX - D: +0.0135 [95% CI +0.0053, +0.0217] (+7.1%), wins 7/8 trajectories
+D - MT: -0.0102 [95% CI -0.0173, -0.0031] (-5.1%), wins 0/8 trajectories
+REP - MT: +0.0025 [95% CI -0.0018, +0.0068] (+1.2%), wins 6/8 trajectories
+CTX - MT: +0.0011 [95% CI -0.0044, +0.0065] (+0.5%), wins 5/8 trajectories
+FC - MT: +0.0013 [95% CI -0.0012, +0.0037] (+0.6%), wins 5/8 trajectories
+FCX - MT: +0.0033 [95% CI -0.0011, +0.0078] (+1.7%), wins 5/8 trajectories
+STUDY_DONE

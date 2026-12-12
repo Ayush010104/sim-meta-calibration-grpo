@@ -1,12 +1,12 @@
-"""Offline META-RL study (this session's file; prefix mrs_ to avoid clashing with other sessions in this folder).
+"""Simulation-trained meta-RL study (outputs prefixed mrs_).
 Fast-changing channels with stale/noisy CSI (rho=0.7, high speed), calibrated K=10/M=64/L=6 SIM.
 Every step: 8 probed candidates (policy starts + warm starts), relaxed-gradient design on the stale estimate, best measured is
 deployed; score = true worst-user rate. Learning signal = GRPO (group-relative advantage over the 8 probes) + AWR.
 Arms
   D       warm start, no learning (8 warm candidates)
-  MT      multi-task offline pre-training of pi(w0|H_hat) (iteration-1 method), online fine-tuning (all weights)
-  REP     Reptile offline meta-RL over trajectory segments (inner: 10 online steps), online fine-tuning (all weights)
-  CTX     CAVIA-style context meta-RL: pi(w0|H_hat, z); offline: shared weights + per-trajectory context z; test: ONLY z adapts
+  MT      multi-task pre-training in simulation of pi(w0|H_hat) (iteration-1 method), online fine-tuning (all weights)
+  REP     Reptile meta-RL over trajectory segments (inner: 10 online steps), online fine-tuning (all weights)
+  CTX     CAVIA-style context meta-RL: pi(w0|H_hat, z); training: shared weights + per-trajectory context z; test: ONLY z adapts
   FC      (novel) Feedback-Conditioned in-context policy: pi(w0 | H_hat_t, H_hat_{t-1}, w_{t-1}, measured-rate signal);
           adapts in context, no test-time gradients
   FCX     (novel, full) FC + fast context z (CAVIA) -> in-context + low-dimensional test-time adaptation
