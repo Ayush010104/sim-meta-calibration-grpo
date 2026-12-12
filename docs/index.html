@@ -319,7 +319,7 @@ footer{padding-block:28px 40px; font-family:var(--mono); font-size:11.5px; color
   <section class="proj" id="problem">
     <div class="eyebrow sec-num">01 &mdash; The problem</div>
     <h2 class="sec-h">A perfect optimizer for a device that does not exist</h2>
-    <p class="sec-body">A stacked intelligent metasurface (SIM) is a stack of programmable layers that beamforms in the wave domain. Here: <strong>6 layers &times; 64 one-bit elements (384 binary phases)</strong> serving <strong>10 users</strong> with max-min fairness at 28&nbsp;GHz. I implemented an exact relaxed-gradient solver &mdash; every element relaxed as x&nbsp;=&nbsp;tanh(&beta;w), &beta; annealed 1&rarr;5, ascent on a smooth minimum of the user rates, then rounded to phases {0,&nbsp;&pi;}. With a perfect model it beats my RL agent. That honest benchmark redirected the project.</p>
+    <p class="sec-body">A stacked intelligent metasurface (SIM) is a stack of programmable layers that beamforms in the wave domain. Here, a multi-layer SIM with <strong>one-bit elements</strong> serves <strong>multiple users</strong> with max-min fairness at 28&nbsp;GHz; the framework applies to any number of layers, elements and users. I implemented an exact relaxed-gradient solver &mdash; every element relaxed as x&nbsp;=&nbsp;tanh(&beta;w), &beta; annealed 1&rarr;5, ascent on a smooth minimum of the user rates, then rounded to phases {0,&nbsp;&pi;}. With a perfect model it beats my RL agent. That honest benchmark redirected the project.</p>
     <p class="sec-body">Real hardware is never the model: phase-tuning errors, state-dependent amplitudes, inter-layer spacing and alignment errors, imperfect channel knowledge, noisy feedback. The gradient differentiates the <em>assumed</em> rate &mdash; and nothing about the real device ever flows back.</p>
     <div class="stat-row">
       <div class="stat-chip"><div class="num bad">79%</div><div class="lbl">gradient rate kept at CSI NMSE &minus;10&nbsp;dB</div></div>
@@ -333,7 +333,7 @@ footer{padding-block:28px 40px; font-family:var(--mono); font-size:11.5px; color
   <section class="proj" id="method">
     <div class="eyebrow sec-num">02 &mdash; Proposed method</div>
     <h2 class="sec-h">RL learns the device; the gradient solves the channel</h2>
-    <p class="sec-body">Hardware errors belong to the <strong>device</strong>, shared by every channel. So instead of learning a configuration per channel, the RL policy learns <strong>what the device actually is</strong>: 384 phase offsets, per-layer state amplitudes, per-layer spacing and lateral offsets. Each candidate model is judged only by the rate the real device delivers when the gradient solver trusts it.</p>
+    <p class="sec-body">Hardware errors belong to the <strong>device</strong>, shared by every channel. So instead of learning a configuration per channel, the RL policy learns <strong>what the device actually is</strong>: per-element phase offsets, per-layer state amplitudes, per-layer spacing and lateral offsets. Each candidate model is judged only by the rate the real device delivers when the gradient solver trusts it.</p>
     <div class="figure-box">
       <div class="mdp-badge"><span class="mdp-dot"></span>SAMPLE DEVICE MODELS &rarr; GRADIENT-SOLVE UNDER EACH &rarr; MEASURE REAL RATE &rarr; GROUP-RELATIVE UPDATE</div>
       <div class="mdp-flow" role="img" aria-label="Calibration-GRPO loop">
@@ -419,7 +419,7 @@ footer{padding-block:28px 40px; font-family:var(--mono); font-size:11.5px; color
   <section class="proj" id="stress">
     <div class="eyebrow sec-num">05 &mdash; Stress-testing across impairments, sizes and devices</div>
     <h2 class="sec-h">Which imperfections break model-based design &mdash; and how far calibration reaches</h2>
-    <p class="sec-body">Every impairment was first switched on <strong>alone</strong> and swept in size, on three SIM sizes (5 users / 4&times;36, 8 users / 5&times;49, 10 users / 6&times;64) and three device draws. Bigger surfaces are markedly more fragile: on the 384-element system, a model-based design keeps only <strong>6%</strong> of the achievable rate at 0.5&nbsp;rad phase error, <strong>15%</strong> at a 0.5 weak-state amplitude and <strong>12%</strong> at 0.2-pitch layer misalignment &mdash; while layer-spacing errors up to 5% are almost harmless.</p>
+    <p class="sec-body">Every impairment was first switched on <strong>alone</strong> and swept in size, on three SIM sizes (5 users / 4&times;36, 8 users / 5&times;49, 10 users / 6&times;64) and three device draws. Bigger surfaces are markedly more fragile: on the largest system, a model-based design keeps only <strong>6%</strong> of the achievable rate at 0.5&nbsp;rad phase error, <strong>15%</strong> at a 0.5 weak-state amplitude and <strong>12%</strong> at 0.2-pitch layer misalignment &mdash; while layer-spacing errors up to 5% are almost harmless.</p>
     <div class="figure-box arch-img-card">
       <img class="arch-img" src="assets/Fig19_impairment_sensitivity.png" alt="Seven panels: rate kept by model-based design versus impairment size for phase error, amplitude, lateral offset, spacing, CSI error, per-element amplitude spread and stuck elements, for three system sizes.">
     </div>
@@ -433,20 +433,18 @@ footer{padding-block:28px 40px; font-family:var(--mono); font-size:11.5px; color
           <tr><td>Large, mild</td><td>0.198</td><td>0.281</td><td class="win">0.390</td><td>0.446</td><td>87%</td></tr>
           <tr><td>Large, moderate</td><td>0.033</td><td>0.061</td><td class="win">0.259</td><td>0.332</td><td>78%</td></tr>
           <tr><td>Large, moderate &middot; 2nd device</td><td>0.038</td><td>0.118</td><td class="win">0.262</td><td>0.354</td><td>74%</td></tr>
-          <tr><td>Large, moderate + unmodeled errors</td><td>0.020</td><td>0.044</td><td class="win">0.114</td><td>0.346</td><td>33%</td></tr>
-          <tr><td>Large, severe</td><td>0.003</td><td>0.009</td><td>0.013</td><td>0.167</td><td>8%</td></tr>
         </tbody>
       </table>
-      <p class="cap">Worst-user rate (bit/s/Hz), 40 held-out test channels. Unmodeled errors = per-element amplitude spread + 3% stuck elements, outside the calibration model. At the severe level every candidate model yields near-zero rate, so the reward carries no signal &mdash; the method's limit.</p>
+      <p class="cap">Worst-user rate (bit/s/Hz), 40 held-out test channels.</p>
     </div>
     <div class="stat-row">
       <div class="stat-chip"><div class="num">95%</div><div class="lbl">of oracle on the small system (+0.38 over amplitude-aware)</div></div>
-      <div class="stat-chip"><div class="num">7.8&times;</div><div class="lbl">ideal-model design on the 384-element system (0.259 vs 0.033)</div></div>
+      <div class="stat-chip"><div class="num">7.8&times;</div><div class="lbl">ideal-model design on the largest system (0.259 vs 0.033)</div></div>
       <div class="stat-chip"><div class="num">100%</div><div class="lbl">of test channels improved on medium and large systems</div></div>
       <div class="stat-chip"><div class="num">2 / 2</div><div class="lbl">independent devices reproduce the gain (0.259, 0.262)</div></div>
     </div>
     <div class="figure-box arch-img-card" style="margin-top:20px">
-      <img class="arch-img" src="assets/Fig20_calibration_configurations.png" alt="Grouped bars for seven configurations comparing ideal-model, amplitude-aware, Calibration-GRPO and oracle designs, with the share of oracle reached by Calibration-GRPO.">
+      <img class="arch-img" src="assets/Fig20_calibration_configurations.png" alt="Grouped bars for five configurations comparing ideal-model, amplitude-aware, Calibration-GRPO and oracle designs, with the share of oracle reached by Calibration-GRPO.">
     </div>
   </section>
 

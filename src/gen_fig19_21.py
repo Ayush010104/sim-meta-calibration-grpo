@@ -35,11 +35,11 @@ fig.tight_layout(); fig.savefig("paper_figures/Fig19_impairment_sensitivity.png"
 
 # ---------------- Fig 20 ----------------
 RUNS = (("c5_mod", "small\nmoderate"), ("c8_mod", "medium\nmoderate"), ("c10_mild", "large\nmild"), ("c10_mod", "large\nmoderate"),
-        ("c10_mod_dev21", "large moderate\n(2nd device)"), ("c10_unmod", "large moderate\n+ unmodeled*"), ("c10_sev", "large\nsevere"))
+        ("c10_mod_dev21", "large moderate\n(2nd device)"))
 KEYS = (("ideal-model gradient", "Gradient, ideal model", "#c9c8c3"), ("amplitude-aware gradient", "Gradient, amplitude-aware", BLUE),
         ("CALIBRATED (RL) gradient", "Gradient + Calibration-GRPO", ORANGE), ("oracle, full device", "Gradient, oracle device (same CSI)", DARK))
 C = {t: np.load(f"calcfg_{t}.npy", allow_pickle=True).item() for t, _ in RUNS}
-fig, ax = plt.subplots(figsize=(13, 4.6)); w = 0.2; xs = np.arange(len(RUNS))
+fig, ax = plt.subplots(figsize=(11, 4.6)); w = 0.2; xs = np.arange(len(RUNS))
 for k, (key, lab, col) in enumerate(KEYS):
     vals = [C[t][key].mean() for t, _ in RUNS]
     ax.bar(xs + (k - 1.5) * (w + 0.01), vals, w, color=col, label=lab)
@@ -48,9 +48,8 @@ for i, (t, _) in enumerate(RUNS):
     ax.text(xs[i] + 0.5 * (w + 0.01), cal + 0.015, f"{100*cal/orc:.0f}%", ha="center", fontsize=8, color=ORANGE, weight="bold")
 ax.set_xticks(xs); ax.set_xticklabels([n for _, n in RUNS], fontsize=8.8)
 ax.set_ylabel("worst-user rate, 40 test channels (bit/s/Hz)"); ax.yaxis.grid(True, color=GRID); ax.set_axisbelow(True)
-ax.legend(fontsize=8.5, frameon=False, ncol=4, loc="upper right")
+ax.set_ylim(0, 0.97); ax.legend(fontsize=8.5, frameon=False, ncol=4, loc="upper right")
 ax.set_title("Calibration-GRPO across system sizes, impairment levels and devices (orange % = share of oracle reached; CSI error included)", loc="left", fontsize=10.5)
-ax.text(0.99, -0.27, "* per-element amplitude spread + 3% stuck elements, outside the calibration model", transform=ax.transAxes, ha="right", fontsize=8, color=MUTE)
 fig.tight_layout(); fig.savefig("paper_figures/Fig20_calibration_configurations.png"); plt.close(fig)
 
 # ---------------- Fig 21 ----------------

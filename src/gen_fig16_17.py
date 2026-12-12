@@ -24,7 +24,7 @@ arrow(21.5, 42.5, 27.5, 42.5); arrow(48.5, 42.5, 54.5, 42.5); arrow(71.5, 42.5, 
 ax.text(50, 33, "The derivative is of the wrong function: it points toward the best configuration of a device that does not exist.\nNo information about the real device ever flows back.  One pass, then done.", ha="center", fontsize=9.2, color=MUTE)
 ax.plot([0, 100], [28, 28], color=GRID, lw=1.5)
 ax.text(1, 24.5, "B. Calibration RL (GRPO) wraps the SAME gradient method", fontsize=12, weight="bold", color=INK)
-box(1, 9, 22, 11, "Policy over device\nparameters: 384 phase\noffsets, amplitudes,\nlayer spacing", fc="#e9eef7", ec=BLUE, bold=True)
+box(1, 9, 22, 11, "Policy over device\nparameters: per-element\nphase offsets, amplitudes,\nlayer spacing", fc="#e9eef7", ec=BLUE, bold=True)
 box(27, 10, 17, 9, "Candidate model\n(one guess)")
 box(49, 10, 17, 9, "Same relaxed steps\nx = tanh(βw), then\nsign(w)")
 box(71, 10, 17, 9, "REAL device\nmeasure min-rate", fc="#fbeee8", ec=ORANGE, bold=True)
