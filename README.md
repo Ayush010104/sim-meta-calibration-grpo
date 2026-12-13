@@ -1,4 +1,4 @@
-# Meta-Calibration GRPO for Imperfect 1-Bit Stacked Intelligent Metasurfaces
+# Meta-RL for Self-Calibrating 1-bit Stacked Intelligent Metasurfaces
 
 **A critic-free reinforcement-learning agent that learns a device's hidden hardware imperfections from measured reward alone, hands a corrected model to a fast gradient solver, and meta-learns that knowledge across devices and user mobility.**
 

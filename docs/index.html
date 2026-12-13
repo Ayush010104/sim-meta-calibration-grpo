@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Meta-Calibration GRPO for Imperfect Stacked Intelligent Metasurfaces</title>
+<title>Meta-RL for Self-Calibrating 1-bit Stacked Intelligent Metasurfaces</title>
 <meta name="description" content="Bilevel reinforcement learning that learns hidden hardware non-idealities of 1-bit stacked intelligent metasurfaces from measured rates, and meta-learns them across devices.">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Meta-Calibration GRPO for Imperfect Stacked Intelligent Metasurfaces">
+<meta property="og:title" content="Meta-RL for Self-Calibrating 1-bit Stacked Intelligent Metasurfaces">
 <meta property="og:description" content="Bilevel reinforcement learning that learns hidden hardware non-idealities of 1-bit stacked intelligent metasurfaces from measured rates, and meta-learns them across devices.">
 <meta property="og:image" content="https://ayush010104.github.io/sim-meta-calibration-grpo/assets/og-preview.png">
 <meta property="og:url" content="https://ayush010104.github.io/sim-meta-calibration-grpo/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Meta-Calibration GRPO for Imperfect Stacked Intelligent Metasurfaces">
+<meta name="twitter:title" content="Meta-RL for Self-Calibrating 1-bit Stacked Intelligent Metasurfaces">
 <meta name="twitter:description" content="Bilevel reinforcement learning that learns hidden hardware non-idealities of 1-bit stacked intelligent metasurfaces from measured rates, and meta-learns them across devices.">
 <meta name="twitter:image" content="https://ayush010104.github.io/sim-meta-calibration-grpo/assets/og-preview.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -299,7 +299,7 @@ footer{padding-block:28px 40px; font-family:var(--mono); font-size:11.5px; color
   <div class="mark">Ayush B. Patel<span>.</span></div>
 
   <header class="hero">
-    <h1>Meta-Calibration GRPO: Teaching an RL Agent What Imperfect Metasurface Hardware Really Is</h1>
+    <h1>Meta-RL for Self-Calibrating 1-bit Stacked Intelligent Metasurfaces</h1>
     <div class="hero-grid">
       <div>
         <p>Gradient methods are excellent at configuring stacked intelligent metasurfaces &mdash; as long as the hardware behaves exactly like its model. Real devices never do. I built a bilevel reinforcement-learning framework in which a critic-free GRPO policy learns a device's hidden non-idealities from measured data rates alone, hands a corrected model to a fast gradient solver, and meta-learns that knowledge across devices from the same fabrication batch. Under full hardware impairments, the learned policy delivers <strong>3.4&times;</strong> the worst-user rate of a model-based gradient design.</p>
@@ -307,8 +307,8 @@ footer{padding-block:28px 40px; font-family:var(--mono); font-size:11.5px; color
       <div class="stat-card authors-card">
         <div class="authors-card-name"><b>Ayush B. Patel</b></div>
         <div class="fa-tag">first author</div>
-        <div class="authors-card-co">&amp; Prof Abhishek Jindal</div>
-        <div class="authors-card-aff">DAIICT</div>
+        <div class="authors-card-co">&amp; Prof. Abhishek Jindal</div>
+        <div class="authors-card-aff">DA-IICT</div>
         <span class="paper-link" style="cursor:default">Manuscript in preparation</span>
       </div>
     </div>
@@ -486,7 +486,7 @@ footer{padding-block:28px 40px; font-family:var(--mono); font-size:11.5px; color
     <p>An exact gradient solver is the right tool when the model is right. When it is not, a critic-free group-relative policy can learn the model itself from measured rates alone &mdash; recovering the hardware's hidden phase errors, amplitudes and geometry, lifting the worst user's rate 3.4-fold under combined impairments, and, meta-learned across a fabrication batch, calibrating each new device with 5&ndash;10&times; fewer measurements.</p>
   </section>
 
-  <footer>&copy; 2026 Ayush Brijesh Patel &middot; Meta-Calibration GRPO for Imperfect Stacked Intelligent Metasurfaces &middot; <a href="https://github.com/Ayush010104/sim-meta-calibration-grpo">code</a></footer>
+  <footer>&copy; 2026 Ayush Brijesh Patel &middot; Meta-RL for Self-Calibrating 1-bit Stacked Intelligent Metasurfaces &middot; <a href="https://github.com/Ayush010104/sim-meta-calibration-grpo">code</a></footer>
 </div>
 </body>
 </html>
